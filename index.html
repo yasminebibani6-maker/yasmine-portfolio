@@ -91,13 +91,13 @@ h2:before{content:"";flex:none;width:10px;height:10px;border-radius:50%;backgrou
 <a class="h" href="https://www.linkedin.com/in/yasmine-bibani" target="_blank" rel="noopener">LinkedIn</a><a class="h" href="#projects" data-i="n_proj"></a><a class="h" href="#skills" data-i="n_skill"></a><a class="h" href="#contact" data-i="n_contact"></a>
 <span class="lang"><button id="fr" class="on">FR</button><button id="en">EN</button></span></div></nav>
 
-<header id="hero"><div class="scene" id="scene"><img class="photo" src="assets/hero.jpg" alt="Yasmine Bibani, étudiante en Business Intelligence, en blazer bordeaux dans un bureau immobilier" width="1600" height="910" fetchpriority="high"></div>
+<header id="hero"><div class="scene" id="scene"><img class="photo" src="hero.jpg" alt="Yasmine Bibani, étudiante en Business Intelligence" width="1600" height="910" fetchpriority="high"></div>
 <div class="hero-in"><h1 data-i="h1"></h1><p class="sub" data-i="sub"></p><dl class="facts"><div><dt data-i="f1"></dt><dd data-i="f1v"></dd></div><div><dt data-i="f2"></dt><dd data-i="f2v"></dd></div><div><dt data-i="f3"></dt><dd data-i="f3v"></dd></div></dl>
 <a class="btn" href="#projects" data-i="cta1"></a> <a class="btn o" href="https://www.linkedin.com/in/yasmine-bibani" target="_blank" rel="noopener">LinkedIn</a></div></header>
 
 <section id="projects"><h2 data-i="h_proj"></h2><div class="filters" id="flt"></div><div class="grid" id="grid"></div></section>
 
-<section id="traits"><h2 data-i="h_traits"></h2><div class="traits"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/motifs/immo.png"><img src="assets/motifs/immo.gif" alt="" width="360" height="200" loading="lazy"></picture>
+<section id="traits"><h2 data-i="h_traits"></h2><div class="traits"><picture><source media="(prefers-reduced-motion: reduce)" srcset="immo.png"><img src="immo.gif" alt="" width="360" height="200" loading="lazy"></picture>
 <div><div class="tr"><h3 data-i="t1"></h3><p data-i="t1d"></p></div><div class="tr"><h3 data-i="t2"></h3><p data-i="t2d"></p></div><div class="tr"><h3 data-i="t3"></h3><p data-i="t3d"></p></div></div></div></section>
 <section id="skills"><h2 data-i="h_skill"></h2><div class="sphere"><canvas id="sph" role="img" aria-label="Sphère 3D des compétences"></canvas></div><p class="cap" data-i="sph"></p><div class="leg" id="leg"></div><div class="skills" id="sk"></div></section>
 
@@ -158,7 +158,9 @@ fr.className=l=="fr"?"on":"";en.className=l=="en"?"on":"";
 flt.innerHTML=K.map(function(k,i){return'<button class="'+(F==k?'on':'')+'" data-k="'+k+'">'+T[l].fl[i]+'</button>'}).join("");
 grid.innerHTML=P.filter(function(p){return F=="all"||p.c==F}).map(function(p){if(p.feat)return feat(p,l);return '<article class="card"><span class="st '+(p.ok?'ok':'')+'">'+(p.ok?T[l].done:T[l].wip)+'</span><h3>'+p.t+'</h3><p>'+p.d[l]+'</p>'+(p.l?'<a href="'+p.l+'">'+(p.lt?p.lt[l]:(l=="fr"?"Voir l’étude":"See the study"))+'</a>':'')+'<div class="tags">'+p.g.map(function(x){return'<span>'+x+'</span>'}).join("")+'</div></article>'}).join("");
 leg.innerHTML=SK.map(function(g){return"<span><i style=\"background:"+CC[g.m]+"\"></i>"+g[l]+"</span>"}).join("");
-sk.innerHTML=SK.map(function(g){return'<div class="sg"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/motifs'+"/"+g.m+'.png"><img src="assets/motifs/'+g.m+'.gif" alt="" width="360" height="200" loading="lazy"></picture><h3>'+g[l]+"</h3>"+g.i.map(function(x){return"<span>"+x+"</span>"}).join("")+"</div>"}).join("");
+sk.innerHTML=SK.map(function(g){
+return '<div class="sg"><picture><source media="(prefers-reduced-motion: reduce)" srcset="'+g.m+'.png"><img src="'+g.m+'.gif" alt="" width="360" height="200" loading="lazy"></picture><h3>'+g[l]+"</h3>"+g.i.map(function(x){return"<span>"+x+"</span>"}).join("")+"</div>"
+}).join("");
 tilt();setTimeout(function(){document.querySelectorAll(".bar s").forEach(function(s){s.style.width=s.dataset.w+"%"})},80)}
 function tilt(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
 document.querySelectorAll(".card:not(.feat)").forEach(function(c){c.onmousemove=function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform="perspective(700px) rotateY("+x*8+"deg) rotateX("+-y*8+"deg)"};c.onmouseleave=function(){c.style.transform=""}})}
